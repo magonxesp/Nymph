@@ -1,3 +1,4 @@
+import { browserLimits } from "./limits.js"
 import { createConnection } from "@playwright/mcp"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js"
@@ -43,7 +44,8 @@ export class BrowserSession {
 	private outputDir?: string
 	private actions = 0
 	private searches = 0
-	private readonly deadline = Date.now() + 60_000
+	private remainingSnapshot = ""
+	private readonly deadline = Date.now() + browserLimits.durationMs
 	public readonly sources = new Map<string, BrowserSource>()
 
 	public constructor(private readonly signal?: AbortSignal) {
@@ -64,12 +66,17 @@ export class BrowserSession {
 
 	public async search(query: string): Promise<string> {
 		this.ensureAvailable()
-		if (this.actions >= 10 || this.searches >= 2) {
+		const limit = this.actionLimit()
+		if (limit || this.searches >= browserLimits.searches) {
 			return JSON.stringify({
 				status: "limit",
-				message: "Search limit reached. Finish now.",
+				message: limit ?? "Search limit reached. Use existing results.",
 				results: []
 			})
+		}
+
+		if (this.sources.size >= browserLimits.sources) {
+			return JSON.stringify({ status: "limit", message: "Source limit reached. Finish now.", results: [] })
 		}
 
 		this.actions += 1
@@ -110,17 +117,26 @@ export class BrowserSession {
 			return this.search(query)
 		}
 
-		if (!allowedTools.has(name)) {
+		if (name !== "browser_read_more" && !allowedTools.has(name)) {
 			this.log.warn({ tool: name }, "Browser MCP tool rejected")
 			throw new Error("Browser tool unavailable")
 		}
 
-		if (this.actions >= 10) {
-			this.log.warn({ tool: name, actions: this.actions }, "Browser MCP action limit reached")
-			return "Action limit reached. Finish with available sources."
+		const limit = this.actionLimit()
+		if (limit) {
+			return limit
+		}
+
+		if (this.sources.size >= browserLimits.sources && name !== "browser_read_more") {
+			return "Source limit reached. Finish with available sources."
 		}
 
 		this.actions += 1
+		if (name === "browser_read_more") {
+			return this.nextChunk(this.remainingSnapshot || "No more snapshot content.")
+		}
+
+		this.remainingSnapshot = ""
 		const startedAt = Date.now()
 		const actionLog = this.log.child({ tool: name, action: this.actions })
 		actionLog.info(
@@ -134,7 +150,8 @@ export class BrowserSession {
 				timeout: Math.max(1, Math.min(15_000, this.deadline - Date.now()))
 			})) as CallToolResult
 			const text = result.content.flatMap((content) => (content.type === "text" ? [content.text] : [])).join("\n")
-			const output = (await this.inlineSnapshot(text)).slice(0, 12_000)
+			const fullOutput = await this.inlineSnapshot(text)
+			const output = fullOutput.slice(0, browserLimits.snapshotChars)
 
 			const snapshotReceived = output.includes("### Snapshot\n```yaml\n")
 			const url = /^- Page URL: (https?:\/\/\S+)$/m.exec(output)?.[1]
@@ -171,19 +188,47 @@ export class BrowserSession {
 				const instruction = isSearchPage
 					? "DuckDuckGo blocked. Return unavailable."
 					: "Page inaccessible. Do not cite it."
-				return `Error navigating via MCP:\n${instruction}\n${output}`.slice(0, 12_000)
+				return `Error navigating via MCP:\n${instruction}\n${output}`.slice(0, browserLimits.snapshotChars)
 			}
 
 			if (isSearchPage) {
 				const instruction = "Search page. Do not cite it. Return to verified sources or DDGS."
-				return `${instruction}\n\n${output}`.slice(0, 12_000)
+				return `${instruction}\n\n${output}`.slice(0, browserLimits.snapshotChars)
 			}
 
-			return output
+			return source ? this.nextChunk(fullOutput) : output
 		} catch (error) {
 			actionLog.warn({ err: error, durationMs: Date.now() - startedAt }, "Browser MCP tool failed")
 			throw error
 		}
+	}
+
+	private actionLimit(): string | undefined {
+		if (this.actions >= browserLimits.actions) {
+			return "Action limit reached. Finish with available sources."
+		}
+
+		if (this.deadline - Date.now() <= browserLimits.modelTimeoutMs) {
+			return "Time reserved for the final answer. Finish with available sources."
+		}
+
+		return undefined
+	}
+
+	private nextChunk(text: string): string {
+		if (text.length <= browserLimits.snapshotChars) {
+			this.remainingSnapshot = ""
+			return text
+		}
+
+		const more = "\n[More content available via browser_read_more]"
+		let end = browserLimits.snapshotChars - more.length
+		if (/^[\uD800-\uDBFF]$/.test(text.charAt(end - 1))) {
+			end -= 1
+		}
+
+		this.remainingSnapshot = text.slice(end)
+		return text.slice(0, end) + more
 	}
 
 	private async connect(): Promise<void> {
@@ -222,7 +267,8 @@ export class BrowserSession {
 
 		const file = await open(filename, "r")
 		try {
-			const buffer = Buffer.alloc(12_000)
+			// Bound file reads to what the session could consume, allowing for UTF-8.
+			const buffer = Buffer.alloc(browserLimits.snapshotChars * browserLimits.actions * 4)
 			const { bytesRead } = await file.read(buffer, 0, buffer.length, 0)
 			const snapshot = buffer.subarray(0, bytesRead).toString("utf8")
 			return text.replace(snapshotLink[0], () => `\`\`\`yaml\n${snapshot}\n\`\`\``)

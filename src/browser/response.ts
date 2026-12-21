@@ -1,3 +1,4 @@
+import { browserLimits } from "./limits.js"
 import { z } from "zod"
 import type { BrowserSource } from "./session.js"
 import { browserUrlSchema } from "./url.js"
@@ -12,7 +13,9 @@ export const browserResponseSchema: z.ZodType<BrowserResponse> = z
 	.object({
 		status: z.enum(["found", "not_found", "unavailable"]),
 		answer: z.string().min(1).max(2000),
-		sources: z.array(z.object({ title: z.string().max(200), url: browserUrlSchema }).strict()).max(3)
+		sources: z
+			.array(z.object({ title: z.string().max(200), url: browserUrlSchema }).strict())
+			.max(browserLimits.citations)
 	})
 	.strict()
 

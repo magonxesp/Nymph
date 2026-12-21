@@ -65,11 +65,12 @@ describe("Playwright MCP session", () => {
 			const tools = await createBrowserTools(session)
 			expect(tools.map((entry) => entry.name)).toEqual([
 				"ddgs_search_text",
+				"browser_read_more",
 				"browser_navigate",
 				"browser_click",
 				"browser_snapshot"
 			])
-			await expect(tools[1].invoke({ url: page.url() })).resolves.toBe(snapshot)
+			await expect(tools[2].invoke({ url: page.url() })).resolves.toBe(snapshot)
 			expect(execute).toHaveBeenCalledWith({ name: "browser_navigate", arguments: { url: page.url() } })
 			expect(session.sources.get(page.url())).toEqual({ title: "Verified page", url: page.url() })
 			expect(log.child).toHaveBeenCalledWith({ browserSessionId: session.id })
@@ -148,7 +149,7 @@ describe("Playwright MCP session", () => {
 		}
 	})
 
-	it("allows two API queries and does not count snippets as verified sources", async () => {
+	it("allows five API queries and does not count snippets as verified sources", async () => {
 		const session = new BrowserSession()
 		try {
 			const tools = await createBrowserTools(session)
@@ -158,9 +159,11 @@ describe("Playwright MCP session", () => {
 			expect(result.results).toHaveLength(1)
 			expect(session.sources.size).toBe(0)
 			expect(launch).not.toHaveBeenCalled()
-			await session.search("second query")
-			expect(JSON.parse(await session.search("third query")).status).toBe("limit")
-			expect(ddgsSearch).toHaveBeenCalledTimes(2)
+			for (let index = 1; index < 5; index += 1) {
+				expect(JSON.parse(await session.search("query " + index)).status).toBe("ok")
+			}
+			expect(JSON.parse(await session.search("sixth query")).status).toBe("limit")
+			expect(ddgsSearch).toHaveBeenCalledTimes(5)
 		} finally {
 			await session.close()
 		}
@@ -171,7 +174,7 @@ describe("Playwright MCP session", () => {
 		try {
 			await session.getTools()
 			await session.search("query")
-			for (let index = 0; index < 9; index += 1) {
+			for (let index = 0; index < 19; index += 1) {
 				await session.callTool("browser_snapshot", {})
 			}
 			expect(JSON.parse(await session.search("second query")).status).toBe("limit")
@@ -225,7 +228,7 @@ describe("Playwright MCP session", () => {
 				throw new Error("Missing MCP output directory")
 			}
 			const filename = path.join(outputDir, "page.yml")
-			await writeFile(filename, '- link "Verified link" [ref=e1]\n' + "x".repeat(20_000))
+			await writeFile(filename, '- link "Verified link" [ref=e1]\n' + "漢".repeat(49_000) + "final paragraph")
 			execute.mockResolvedValueOnce({
 				content: [
 					{
@@ -238,12 +241,67 @@ describe("Playwright MCP session", () => {
 			const result = await session.callTool("browser_navigate", { url: page.url() })
 			expect(result).toContain('- link "Verified link" [ref=e1]')
 			expect(result).not.toContain("[Snapshot]")
-			expect(result.length).toBeLessThanOrEqual(12_000)
+			expect(result.length).toBeLessThanOrEqual(24_000)
+			expect(result).toContain("browser_read_more")
+			expect(await session.callTool("browser_read_more", {})).toContain("browser_read_more")
+			expect(await session.callTool("browser_read_more", {})).toContain("final paragraph")
+			expect(await session.callTool("browser_read_more", {})).toContain("No more")
+			expect(execute).toHaveBeenCalledOnce()
 		} finally {
 			await session.close()
 		}
 		if (outputDir) {
 			await expect(access(outputDir)).rejects.toThrow()
+		}
+	})
+
+	it("drops unread inline content when the page changes", async () => {
+		const session = new BrowserSession()
+		try {
+			const tools = await createBrowserTools(session)
+			execute.mockResolvedValueOnce({
+				content: [{ type: "text", text: snapshot + "x".repeat(24_000) + "old page" }]
+			})
+
+			expect(await session.callTool("browser_snapshot", {})).toContain("browser_read_more")
+			await session.callTool("browser_click", { target: "e1" })
+			expect(await tools[1].invoke({})).toContain("No more")
+		} finally {
+			await session.close()
+		}
+	})
+
+	it("allows finishing the eighth page but blocks further navigation", async () => {
+		const session = new BrowserSession()
+		try {
+			await session.getTools()
+			for (let index = 0; index < 8; index += 1) {
+				const url = "https://example.com/" + index
+				page.url.mockReturnValue(url)
+				const text =
+					snapshot.replace("https://example.com/article", url) + "x".repeat(24_000) + "last paragraph"
+				execute.mockResolvedValueOnce({ content: [{ type: "text", text }] })
+				await session.callTool("browser_navigate", { url })
+			}
+
+			expect(await session.callTool("browser_read_more", {})).toContain("last paragraph")
+			expect(await session.callTool("browser_click", { target: "e1" })).toContain("Source limit")
+			expect(execute).toHaveBeenCalledTimes(8)
+		} finally {
+			await session.close()
+		}
+	})
+
+	it("reserves the final model call before the session expires", async () => {
+		vi.useFakeTimers()
+		const session = new BrowserSession()
+		try {
+			vi.advanceTimersByTime(100_000)
+			expect(await session.search("query")).toContain("Finish with available sources")
+			expect(ddgsSearch).not.toHaveBeenCalled()
+		} finally {
+			vi.useRealTimers()
+			await session.close()
 		}
 	})
 
@@ -265,11 +323,11 @@ describe("Playwright MCP session", () => {
 		try {
 			await session.getTools()
 			await expect(session.callTool("browser_run_code_unsafe", {})).rejects.toThrow("tool unavailable")
-			for (let index = 0; index < 10; index += 1) {
+			for (let index = 0; index < 20; index += 1) {
 				await session.callTool("browser_snapshot", {})
 			}
 			await expect(session.callTool("browser_snapshot", {})).resolves.toContain("Action limit")
-			expect(execute).toHaveBeenCalledTimes(10)
+			expect(execute).toHaveBeenCalledTimes(20)
 		} finally {
 			await session.close()
 		}

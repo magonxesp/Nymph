@@ -58,10 +58,11 @@ describe("browser agent", () => {
 				name: "browser",
 				tools: [
 					expect.objectContaining({ name: "ddgs_search_text" }),
+					expect.objectContaining({ name: "browser_read_more" }),
 					expect.objectContaining({ name: "browser_navigate" }),
 					expect.objectContaining({ name: "browser_click" })
 				],
-				systemPrompt: expect.stringContaining("ddgs_search_text")
+				systemPrompt: expect.stringContaining("5 DDGS searches and 8 verified pages. Cite at most 5 URLs")
 			})
 		)
 	})
@@ -76,7 +77,7 @@ describe("browser agent", () => {
 		})
 		expect(invoke).toHaveBeenCalledWith(
 			{ messages: [{ role: "user", content: "Find the answer" }] },
-			expect.objectContaining({ recursionLimit: 24, callbacks })
+			expect.objectContaining({ recursionLimit: 45, callbacks })
 		)
 		expect(close).toHaveBeenCalledOnce()
 		expect(log.info).toHaveBeenCalledWith(
@@ -113,7 +114,7 @@ describe("browser agent", () => {
 		expect(close).toHaveBeenCalledTimes(2)
 	})
 
-	it("aborts the model and closes Chromium after sixty seconds", async () => {
+	it("aborts the model and closes Chromium after two minutes", async () => {
 		vi.useFakeTimers()
 		invoke.mockImplementation(async (_input: unknown, config: { signal: AbortSignal }) => {
 			return new Promise((_resolve, reject) => {
@@ -122,8 +123,8 @@ describe("browser agent", () => {
 		})
 		const pending = browseInternet("Find the answer")
 		await vi.waitFor(() => expect(invoke).toHaveBeenCalledOnce())
-		await vi.advanceTimersByTimeAsync(60_000)
-		expect(log.warn).toHaveBeenCalledWith({ durationMs: 60_000 }, "Browser research timed out")
+		await vi.advanceTimersByTimeAsync(120_000)
+		expect(log.warn).toHaveBeenCalledWith({ durationMs: 120_000 }, "Browser research timed out")
 		expect((await pending).status).toBe("unavailable")
 		expect(close).toHaveBeenCalled()
 	})

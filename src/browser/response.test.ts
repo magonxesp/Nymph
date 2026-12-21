@@ -14,6 +14,17 @@ describe("browser schemas", () => {
 		expect(responseSchema).toHaveProperty("properties.sources.items.properties.url", expectedUrl)
 	})
 
+	it("accepts five citations and rejects a sixth", () => {
+		const sources = Array.from({ length: 6 }, (_, index) => ({
+			title: "Source",
+			url: "https://example.com/" + index
+		}))
+		const response = { status: "found", answer: "Answer", sources }
+
+		expect(browserResponseSchema.safeParse({ ...response, sources: sources.slice(0, 5) }).success).toBe(true)
+		expect(browserResponseSchema.safeParse(response).success).toBe(false)
+	})
+
 	it.each(["https://example.com/article?q=test", "http://example.com/"])("accepts a web source: %s", (url) => {
 		const response = { status: "found", answer: "Answer", sources: [{ title: "Source", url }] }
 

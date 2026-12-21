@@ -1,3 +1,4 @@
+import { browserBudgetPrompt, browserLimits } from "../browser/limits.js"
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { ChatOpenAI } from "@langchain/openai"
@@ -29,12 +30,12 @@ export async function createBrowserAgent(session: BrowserSession) {
 			reasoning: { effort: browserModelEffort },
 			verbosity: "low",
 			modelKwargs: { parallel_tool_calls: false },
-			maxTokens: 800,
+			maxTokens: browserLimits.outputTokens,
 			maxRetries: 0,
-			timeout: 20_000
+			timeout: browserLimits.modelTimeoutMs
 		}),
 		tools: await createBrowserTools(session),
-		systemPrompt: `${prompt}\n\n${skill.content}`,
+		systemPrompt: `${prompt}\n\n${skill.content}\n\n${browserBudgetPrompt()}`,
 		responseFormat: providerStrategy({ schema: browserResponseSchema, strict: true })
 	})
 }
@@ -49,7 +50,7 @@ export async function browseInternet(task: string, config?: RunnableConfig): Pro
 		browserLog.warn({ durationMs: Date.now() - startedAt }, "Browser research timed out")
 		controller.abort()
 		void session.close().catch(() => {})
-	}, 60_000)
+	}, browserLimits.durationMs)
 
 	try {
 		const agent = await createBrowserAgent(session)
@@ -57,7 +58,7 @@ export async function browseInternet(task: string, config?: RunnableConfig): Pro
 			{ messages: [{ role: "user", content: task }] },
 			{
 				callbacks: config?.callbacks,
-				recursionLimit: 24,
+				recursionLimit: browserLimits.recursionLimit,
 				signal: controller.signal
 			}
 		)

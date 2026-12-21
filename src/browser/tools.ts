@@ -12,8 +12,16 @@ export async function createBrowserTools(session: BrowserSession): Promise<Dynam
 		func: async ({ query }: { query: string }) => session.search(query)
 	})
 
+	const readMore = new DynamicStructuredTool({
+		name: "browser_read_more",
+		description: "Read the next part of the last snapshot without reloading the page.",
+		schema: z.object({}),
+		func: async () => session.callTool("browser_read_more", {})
+	})
+
 	return [
 		search,
+		readMore,
 		...definitions.map(
 			(definition) =>
 				new DynamicStructuredTool({
