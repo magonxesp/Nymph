@@ -1,10 +1,14 @@
 import path from "node:path"
-import { promptsDir } from "../env.js"
+import { chatModel, chatModelEffort, promptsDir } from "../env.js"
 import { log } from "../logging.js"
 import { loadSkills } from "./skill.js"
 import { readFileSync } from "node:fs"
 
-export const behaviorSystemPrompt = readFileSync(path.join(promptsDir, "behavior.md"), "utf8")
+export const behaviorSystemPrompt = [
+	readFileSync(path.join(promptsDir, "behavior.md"), "utf8"),
+	`Your current chat model is ${chatModel} with reasoning effort ${chatModelEffort}.`
+].join("\n\n")
+
 const availableSkills = await loadSkills()
 const skillList = availableSkills.map(
 	({ name, description, delegated }) => `- ${name}${delegated ? " [delegated]" : ""} — ${description}`
