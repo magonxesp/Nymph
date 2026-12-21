@@ -20,7 +20,7 @@ import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { ChatOpenAI } from "@langchain/openai"
 import { createAgent, providerStrategy } from "langchain"
-import { memoryModel, openAIApiKey, promptsDir } from "../env.js"
+import { memoryModel, memoryModelEffort, openAIApiKey, promptsDir } from "../env.js"
 import { memoryResponseSchema } from "../memory/response.js"
 
 export async function createMemoryAgent() {
@@ -36,7 +36,7 @@ export async function createMemoryAgent() {
 			apiKey: openAIApiKey,
 			model: memoryModel,
 			useResponsesApi: true,
-			reasoning: { effort: "none" },
+			reasoning: { effort: memoryModelEffort },
 			verbosity: "low"
 		}),
 		tools: [],

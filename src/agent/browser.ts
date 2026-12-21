@@ -4,7 +4,7 @@ import { ChatOpenAI } from "@langchain/openai"
 import { createAgent, providerStrategy, tool } from "langchain"
 import type { RunnableConfig } from "@langchain/core/runnables"
 import { z } from "zod"
-import { browserModel, openAIApiKey, promptsDir, skillsDir } from "../env.js"
+import { browserModel, browserModelEffort, openAIApiKey, promptsDir, skillsDir } from "../env.js"
 import { parseSkill } from "./skill.js"
 import { BrowserSession } from "../browser/session.js"
 import { createBrowserTools } from "../browser/tools.js"
@@ -26,7 +26,7 @@ export async function createBrowserAgent(session: BrowserSession) {
 			apiKey: openAIApiKey,
 			model: browserModel,
 			useResponsesApi: true,
-			reasoning: { effort: "none" },
+			reasoning: { effort: browserModelEffort },
 			verbosity: "low",
 			modelKwargs: { parallel_tool_calls: false },
 			maxTokens: 800,

@@ -36,18 +36,19 @@ vi.mock("langchain", () => ({
 vi.mock("../env.js", () => ({
 	openAIApiKey: "test-key",
 	memoryModel: "custom-memory-model",
+	memoryModelEffort: "medium",
 	promptsDir: new URL("../../prompts/", import.meta.url).pathname
 }))
 
 describe("createMemoryAgent", () => {
-	it("configures the memory model without reasoning or conversation tools", async () => {
+	it("uses the configured memory model and reasoning effort without conversation tools", async () => {
 		await createMemoryAgent()
 
 		expect(ChatOpenAI).toHaveBeenCalledWith({
 			apiKey: "test-key",
 			model: "custom-memory-model",
 			useResponsesApi: true,
-			reasoning: { effort: "none" },
+			reasoning: { effort: "medium" },
 			verbosity: "low"
 		})
 		expect(createAgent).toHaveBeenCalledWith(

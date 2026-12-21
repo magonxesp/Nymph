@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { ChatOpenAI } from "@langchain/openai"
 import { createAgent, providerStrategy } from "langchain"
-import { chatModel, openAIApiKey, promptsDir } from "../env.js"
+import { chatModel, chatModelEffort, openAIApiKey, promptsDir } from "../env.js"
 import { behaviorSystemPrompt, skillIndex } from "./context.js"
 import { taskAgentTools } from "./tools.js"
 import { privateResponseSchema } from "../chat/response.js"
@@ -23,7 +23,7 @@ export async function createTaskAgent() {
 			apiKey: openAIApiKey,
 			model: chatModel,
 			useResponsesApi: true,
-			reasoning: { effort: "low", summary: "auto" },
+			reasoning: { effort: chatModelEffort, summary: "auto" },
 			verbosity: "low"
 		}),
 		tools: taskAgentTools,

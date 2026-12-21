@@ -22,7 +22,7 @@ import { ChatOpenAI } from "@langchain/openai"
 import { createAgent, providerStrategy } from "langchain"
 import { groupResponseSchema } from "../chat/group.js"
 import { privateResponseSchema } from "../chat/response.js"
-import { chatModel, openAIApiKey, promptsDir } from "../env.js"
+import { chatModel, chatModelEffort, openAIApiKey, promptsDir } from "../env.js"
 import { behaviorSystemPrompt, skillIndex } from "./context.js"
 import tools from "./tools.js"
 import { log } from "../logging.js"
@@ -51,7 +51,7 @@ export async function createPrivateChatAgent() {
 			model: chatModel,
 			useResponsesApi: true,
 			reasoning: {
-				effort: "low",
+				effort: chatModelEffort,
 				summary: "auto"
 			},
 			verbosity: "low"
@@ -82,7 +82,7 @@ export async function createGroupChatAgent() {
 			model: chatModel,
 			useResponsesApi: true,
 			reasoning: {
-				effort: "low",
+				effort: chatModelEffort,
 				summary: "auto"
 			},
 			verbosity: "low"
