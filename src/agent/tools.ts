@@ -26,6 +26,7 @@ import { editMemory, queryMemories, memoryTools } from "../memory/tools.js"
 import { browserResearch } from "./browser.js"
 import { booruTools } from "../booru/tools.js"
 import { getCurrentDate } from "../time/tools.js"
+import { searchStickers } from "../stickers/tools.js"
 import { taskTools } from "../task/tools.js"
 
 export const readTextFile = tool(async ({ path }) => await fs.readFile(path, "utf8"), {
@@ -51,7 +52,7 @@ export const getSkill = tool(
 	}
 )
 
-const tools = [getSkill, readTextFile, getCurrentDate, ...booruTools, ...memoryTools, ...taskTools]
+const tools = [searchStickers, getSkill, readTextFile, getCurrentDate, ...booruTools, ...memoryTools, ...taskTools]
 
 export const taskAgentTools = [
 	getSkill,

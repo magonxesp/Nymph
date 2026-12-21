@@ -20,8 +20,8 @@ import type { AIMessage, HumanMessage } from "@langchain/core/messages"
 import { z } from "zod"
 import type { ChatFile } from "./attachment.js"
 import { toModelMessage } from "./message.js"
-import { responseMediaListSchema } from "./response.js"
-import type { ResponseMedia } from "./response.js"
+import { chatMediaListSchema } from "./response.js"
+import type { ChatMedia } from "./response.js"
 import { ChatHistory } from "./history.js"
 import { UserId } from "./user-id.js"
 import type { ChatId } from "./id.js"
@@ -49,7 +49,7 @@ export type GroupMessage = {
 const groupResponseMessageSchema = z
 	.object({
 		text: z.string().describe("Plain text without Markdown, HTML or code blocks. Empty only with attachments."),
-		media: responseMediaListSchema,
+		media: chatMediaListSchema,
 		replyToMessageId: z.string().min(1).nullable().describe("History message ID to quote, otherwise null"),
 		mentionUserIds: z.array(z.string()).describe("Known user IDs to mention, otherwise []")
 	})
@@ -64,7 +64,7 @@ export const groupResponseSchema = z
 export type GroupResponse = {
 	messages: {
 		text: string
-		media: ResponseMedia[]
+		media: ChatMedia[]
 		replyToMessageId: string | null
 		mentionUserIds: string[]
 	}[]

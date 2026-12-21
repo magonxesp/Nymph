@@ -26,7 +26,7 @@ import { PinoLangChainHandler } from "../agent/logging.js"
 import { getPrivateChatHistory } from "../chat/chat.js"
 import { toModelMessage } from "../chat/message.js"
 import { getTelegramAttachments } from "./attachment.js"
-import { privateResponseSchema } from "../chat/response.js"
+import { privateChatResponseSchema } from "../chat/response.js"
 import { TelegramMessageSender } from "./message-sender.js"
 
 const agent = await createPrivateChatAgent()
@@ -80,7 +80,7 @@ export async function handlePrivateMessage(
 				}
 			}
 		)
-		const answer = privateResponseSchema.parse(result.structuredResponse)
+		const answer = privateChatResponseSchema.parse(result.structuredResponse)
 
 		if (!answer.text.trim() && answer.media.length === 0) {
 			throw new Error("The model returned an empty answer")
@@ -88,7 +88,10 @@ export async function handlePrivateMessage(
 
 		for await (const sent of TelegramMessageSender.fromContext(ctx).send(answer)) {
 			log.trace({ sent, chatId }, "Sent assistant message")
-			await history.addAssistantMessage(sent.message.text, sent.isText ? undefined : sent.message.text)
+			await history.addAssistantMessage(
+				sent.message.text,
+				sent.isText || sent.isSticker ? undefined : sent.message.text
+			)
 		}
 	} catch (error) {
 		log.error({ err: error, chatId }, "Failed to answer Telegram message")

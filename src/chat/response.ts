@@ -31,3 +31,16 @@ export const privateResponseSchema = z
 		media: responseMediaListSchema
 	})
 	.strict() satisfies z.ZodType<PrivateResponse>
+
+export type ChatMedia = ResponseMedia | { type: "sticker"; id: string }
+
+const stickerSchema = z.strictObject({
+	type: z.literal("sticker"),
+	id: z.string().min(1).describe("Exact sticker ID from search_stickers")
+})
+
+export const chatMediaListSchema = z.array(z.union([responseMediaSchema, stickerSchema]))
+
+export const privateChatResponseSchema = privateResponseSchema.extend({
+	media: chatMediaListSchema
+}) satisfies z.ZodType<{ text: string; media: ChatMedia[] }>

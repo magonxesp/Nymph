@@ -111,7 +111,10 @@ export async function handleGroupMessage(
 		for (const answer of answers) {
 			for await (const sent of sender.send(answer)) {
 				log.trace({ sent, chatId }, "Sent assistant message")
-				await history.addAssistantMessage(sent.message, sent.isText ? undefined : sent.message.text)
+				await history.addAssistantMessage(
+					sent.message,
+					sent.isText || sent.isSticker ? undefined : sent.message.text
+				)
 			}
 		}
 	} catch (error) {

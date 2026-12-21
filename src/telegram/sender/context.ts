@@ -17,6 +17,10 @@ export class TelegramContextSender implements TelegramSender {
 		return this.context.reply(text, options)
 	}
 
+	public sendSticker(fileId: string, options: TelegramSendOptions): Promise<Message> {
+		return this.context.replyWithSticker(fileId, options)
+	}
+
 	public sendPhoto(url: string, options: TelegramSendOptions): Promise<Message> {
 		return this.context.replyWithPhoto(url, options)
 	}

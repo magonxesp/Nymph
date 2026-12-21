@@ -63,7 +63,8 @@ export class TelegramMessageSender implements MessageSender {
 					text: sent.text,
 					mentions: sent.isText ? response.mentions : []
 				}),
-				isText: sent.isText
+				isText: sent.isText,
+				...(sent.isSticker && { isSticker: true })
 			}
 		}
 	}

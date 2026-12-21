@@ -32,5 +32,6 @@ COPY --from=build /app/dist ./dist
 COPY package.json group-triggers.txt ./
 COPY skills/ ./skills/
 COPY prompts/ ./prompts/
+COPY context/stickers.json ./context/stickers.json
 
 CMD ["node", "dist/index.js"]

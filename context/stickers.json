@@ -1,0 +1,746 @@
+[
+  {
+    "name": "pa_mVWgi4mzzGm39ly7Cp4W_by_SigStick12Bot",
+    "label": "Bocchi",
+    "stickers": [
+      {
+        "id": "AgAD9AIAAlcdEUY",
+        "category": "panic",
+        "description": "Dashing for the door",
+        "intent": "Make a hasty exit from an awkward conversation."
+      },
+      {
+        "id": "AgADdAMAAvxpCUY",
+        "category": "panic",
+        "description": "Hands up, screaming in panic",
+        "intent": "Protest being put on the spot."
+      },
+      {
+        "id": "AgADRwMAAuFcEUY",
+        "category": "sad",
+        "description": "Wailing amid floating bubbles",
+        "intent": "Dramatize a small disappointment."
+      },
+      {
+        "id": "AgADBgMAAl0yEUY",
+        "category": "shock",
+        "description": "Screaming with spirals for eyes",
+        "intent": "React to a completely baffling revelation."
+      },
+      {
+        "id": "AgADXAMAAsumCUY",
+        "category": "shock",
+        "description": "Mouth open, taking in the news",
+        "intent": "Show that the news is still sinking in."
+      },
+      {
+        "id": "AgADlgIAArMkEEY",
+        "category": "shy",
+        "description": "Eyes squeezed shut, hiding her face",
+        "intent": "Hide embarrassment after a compliment."
+      },
+      {
+        "id": "AgADzgMAAv2wEUY",
+        "category": "shock",
+        "description": "Frozen mid-scream",
+        "intent": "React to a sudden oh-no realization."
+      },
+      {
+        "id": "AgAD8gIAAvrtEUY",
+        "category": "awkward",
+        "description": "Peeking nervously from behind a speaker",
+        "intent": "Tentatively rejoin after an awkward silence."
+      },
+      {
+        "id": "AgAD_wIAAlmyEUY",
+        "category": "panic",
+        "description": "A frantic scribble of a terrified scream",
+        "intent": "Express sheer comic terror."
+      },
+      {
+        "id": "AgADlwIAAo2sEEY",
+        "category": "tired",
+        "description": "Clutching her head in overload",
+        "intent": "Ask for a moment to process too much information."
+      },
+      {
+        "id": "AgAD7wMAApBhEUY",
+        "category": "awkward",
+        "description": "Turning pale and fading away",
+        "intent": "Wish to disappear after a social blunder."
+      },
+      {
+        "id": "AgAD5AIAAtz1EEY",
+        "category": "panic",
+        "description": "Pulling at her hair in desperation",
+        "intent": "Show frustration when every attempt fails."
+      },
+      {
+        "id": "AgADUAMAAurOEUY",
+        "category": "panic",
+        "description": "Eyes bulging in terror",
+        "intent": "Dread what someone is about to reveal."
+      },
+      {
+        "id": "AgAD-wIAAi1XEEY",
+        "category": "panic",
+        "description": "Reeling dizzily in the street",
+        "intent": "Show how a chaotic turn of events threw you off."
+      },
+      {
+        "id": "AgADkwIAAtnvEEY",
+        "category": "tired",
+        "description": "Staring into space and drooling",
+        "intent": "Admit your brain has switched off."
+      },
+      {
+        "id": "AgAD6wIAAi5aEEY",
+        "category": "doubt",
+        "description": "Dark circles and a sideways glance",
+        "intent": "Question a suggestion with weary disbelief."
+      },
+      {
+        "id": "AgADKQcAAlw8EEY",
+        "category": "sad",
+        "description": "On the verge of tears, looking forlorn",
+        "intent": "Show that a teasing remark stung a little."
+      },
+      {
+        "id": "AgADMQMAAoiFEUY",
+        "category": "food",
+        "description": "Ryo casually eating grass",
+        "intent": "Joke about being broke or out of snacks."
+      },
+      {
+        "id": "AgAD9AQAAgT3EUY",
+        "category": "fun",
+        "description": "Pixelated Bocchi in sunglasses",
+        "intent": "Play it cool after an absurd stunt."
+      },
+      {
+        "id": "AgADEQMAAoxvEEY",
+        "category": "tired",
+        "description": "Close-up of utter exhaustion",
+        "intent": "Say you have nothing left in the tank."
+      },
+      {
+        "id": "AgADygIAAgszEUY",
+        "category": "tired",
+        "description": "Lying down with a resigned smile",
+        "intent": "Accept defeat and call it a day."
+      },
+      {
+        "id": "AgADCgMAAriMEEY",
+        "category": "approve",
+        "description": "Chibi giving a thumbs-up",
+        "intent": "Give a quick, cheerful go-ahead."
+      }
+    ]
+  },
+  {
+    "name": "p_bTYprzazNi0pU2eEEw3h_by_SigStick23Bot",
+    "label": "Mambo",
+    "stickers": [
+      {
+        "id": "AgADtQcAAgssAAFE",
+        "category": "food",
+        "description": "Peeking up to ask for fries",
+        "intent": "Hint that you want a share of the snacks."
+      },
+      {
+        "id": "AgADKgcAAheuAAFE",
+        "category": "food",
+        "description": "Biting into a slice of watermelon",
+        "intent": "Enjoy a refreshing break."
+      },
+      {
+        "id": "AgADzAgAAnMxAAFE",
+        "category": "shock",
+        "description": "Worried face with a frightened emoji",
+        "intent": "Check whether a risky plan is really a good idea."
+      },
+      {
+        "id": "AgADDAYAAmwZAUQ",
+        "category": "shy",
+        "description": "Wide-eyed and blushing in close-up",
+        "intent": "React to unexpected affection."
+      },
+      {
+        "id": "AgADaAYAAsyhAUQ",
+        "category": "joy",
+        "description": "Grinning from ear to ear",
+        "intent": "Show unrestrained delight at good news."
+      },
+      {
+        "id": "AgADUQYAAklaAUQ",
+        "category": "awkward",
+        "description": "Crooked smile and a vacant stare",
+        "intent": "Pretend everything is fine after a mishap."
+      },
+      {
+        "id": "AgADgwcAAkU6AUQ",
+        "category": "doubt",
+        "description": "Blank stare with a neutral emoji",
+        "intent": "Give a deadpan response to a weak joke."
+      },
+      {
+        "id": "AgADswUAAmjZAAFE",
+        "category": "party",
+        "description": "Dancing on stage",
+        "intent": "Kick off a celebration with a little performance."
+      },
+      {
+        "id": "AgADVgYAAnW5CEQ",
+        "category": "fun",
+        "description": "Mischievous grin with arms spread wide",
+        "intent": "Invite someone to join in the mischief."
+      },
+      {
+        "id": "AgADuQcAAr78AUQ",
+        "category": "party",
+        "description": "Shouting Mambo under a shower of confetti",
+        "intent": "Celebrate a long-awaited win."
+      },
+      {
+        "id": "AgADQwcAAoONAUQ",
+        "category": "love",
+        "description": "Mambo beside a red heart",
+        "intent": "Send a simple sign of affection."
+      },
+      {
+        "id": "AgADXgUAAkmPAUQ",
+        "category": "sad",
+        "description": "Wiping away a tear",
+        "intent": "Say a sweet gesture moved you."
+      },
+      {
+        "id": "AgADVwcAAmZkAUQ",
+        "category": "joy",
+        "description": "Sitting with sparkling eyes and rosy cheeks",
+        "intent": "Show eager anticipation for a treat."
+      },
+      {
+        "id": "AgADtgYAAopSAAFE",
+        "category": "sad",
+        "description": "Walking in sportswear with head down",
+        "intent": "Concede a loss with a sad walk home."
+      },
+      {
+        "id": "AgADcgcAAnGWAUQ",
+        "category": "sad",
+        "description": "Standing alone in the dark",
+        "intent": "Playfully lament being left out."
+      },
+      {
+        "id": "AgADEQcAArTPAAFE",
+        "category": "joy",
+        "description": "Laughing with eyes closed",
+        "intent": "Share a warm laugh at a joke."
+      },
+      {
+        "id": "AgAD5AUAAvG6CEQ",
+        "category": "party",
+        "description": "Dancing beside a jukebox",
+        "intent": "Show that a song makes you want to dance."
+      },
+      {
+        "id": "AgADRgYAAnkkAAFE",
+        "category": "awkward",
+        "description": "Sweating with an uncomfortable grimace",
+        "intent": "Signal that a topic just got awkward."
+      },
+      {
+        "id": "AgADRQUAAioNCEQ",
+        "category": "angry",
+        "description": "Smiling while giving the middle finger",
+        "intent": "Express an offensive dismissal. Avoid sending."
+      },
+      {
+        "id": "AgADoQYAAlyoAUQ",
+        "category": "sleep",
+        "description": "Asleep in a nightcap",
+        "intent": "Sign off for the night."
+      }
+    ]
+  },
+  {
+    "name": "ForgerFamily",
+    "label": "Anya",
+    "stickers": [
+      {
+        "id": "AgADUQ4AAj0lQFM",
+        "category": "hello",
+        "description": "Waving one hand high",
+        "intent": "Greet someone who just arrived."
+      },
+      {
+        "id": "AgADSA8AAirnKVE",
+        "category": "approve",
+        "description": "Giving a military salute",
+        "intent": "Acknowledge a request with playful formality."
+      },
+      {
+        "id": "AgADPwoAAnySyFM",
+        "category": "fun",
+        "description": "Covering her mouth to giggle",
+        "intent": "Stifle a laugh at someone’s cheeky comment."
+      },
+      {
+        "id": "AgADiQ0AAp9I-VE",
+        "category": "smug",
+        "description": "Smug smile with a sideways glance",
+        "intent": "Tease someone who just admitted you were right."
+      },
+      {
+        "id": "AgADHg0AAouZ0VM",
+        "category": "smug",
+        "description": "Eyes closed, smiling with one finger raised",
+        "intent": "Play the expert before sharing a clever tip."
+      },
+      {
+        "id": "AgADtg4AAs_qCFA",
+        "category": "smug",
+        "description": "Wide, self-satisfied grin",
+        "intent": "Bask in the success of a small trick."
+      },
+      {
+        "id": "AgADfgwAAqZisVI",
+        "category": "smug",
+        "description": "Sly grin under the shadow of her hat",
+        "intent": "Hint that you have a secret plan."
+      },
+      {
+        "id": "AgAD0goAAp5TuVA",
+        "category": "joy",
+        "description": "Starry eyes and a look of wonder",
+        "intent": "Show fascination and invite more details."
+      },
+      {
+        "id": "AgADoQ0AAhk--FI",
+        "category": "joy",
+        "description": "Beaming in a winter hat",
+        "intent": "Give a warm, enthusiastic welcome."
+      },
+      {
+        "id": "AgADkBIAAmrTAAFQ",
+        "category": "party",
+        "description": "Throwing both arms open in excitement",
+        "intent": "Cheer someone on with open arms."
+      },
+      {
+        "id": "AgADMxAAApJ6QVM",
+        "category": "smug",
+        "description": "Wearing sunglasses and a spy hat",
+        "intent": "Play along with a secret mission."
+      },
+      {
+        "id": "AgADwAwAAr4OQVM",
+        "category": "food",
+        "description": "Sipping from a glass while watching",
+        "intent": "Observe the drama without taking sides."
+      },
+      {
+        "id": "AgADwAsAAvTCUVA",
+        "category": "doubt",
+        "description": "Peeking around a door in pajamas",
+        "intent": "Show nosy curiosity about a private joke."
+      },
+      {
+        "id": "AgADVA8AAsWieVA",
+        "category": "fun",
+        "description": "Wobbling in dark sunglasses",
+        "intent": "Poke fun at a failed attempt to look cool."
+      },
+      {
+        "id": "AgADWw4AApFwSFA",
+        "category": "sad",
+        "description": "Tearful eyes with hands on cheeks",
+        "intent": "Plead for a little sympathy."
+      },
+      {
+        "id": "AgAD1w4AAkA9-FM",
+        "category": "sad",
+        "description": "Crying streams of tears",
+        "intent": "Exaggerate heartbreak over a minor loss."
+      },
+      {
+        "id": "AgADeQsAAul5qVA",
+        "category": "doubt",
+        "description": "Flat, utterly indifferent stare",
+        "intent": "Show how little a boast impresses you."
+      },
+      {
+        "id": "AgADxAwAAi36wVE",
+        "category": "angry",
+        "description": "Annoyed sideways look",
+        "intent": "Signal that a joke is wearing thin."
+      },
+      {
+        "id": "AgADRw0AArauyVE",
+        "category": "approve",
+        "description": "Raising a finger to make a point",
+        "intent": "Add a small correction or caveat."
+      },
+      {
+        "id": "AgAD5g4AAjXe0FE",
+        "category": "angry",
+        "description": "Pouting with clenched fists",
+        "intent": "Protest an unfair decision with mock outrage."
+      },
+      {
+        "id": "AgADrw0AApv5KVA",
+        "category": "shock",
+        "description": "Puffed cheeks and blank eyes",
+        "intent": "React to news that nearly made you spit out your drink."
+      },
+      {
+        "id": "AgADawwAArgl4FM",
+        "category": "shock",
+        "description": "Mouth wide open in a shout",
+        "intent": "Express loud disbelief at a surprise."
+      },
+      {
+        "id": "AgAD8Q0AAnCYwFE",
+        "category": "hello",
+        "description": "Extending an arm to point the way",
+        "intent": "Invite someone to follow your lead."
+      },
+      {
+        "id": "AgADvgwAAvNMIFA",
+        "category": "approve",
+        "description": "Pointing upward with determination",
+        "intent": "Volunteer an answer with confidence."
+      },
+      {
+        "id": "AgAD2AsAAha98FA",
+        "category": "sleep",
+        "description": "Rubbing one eye in pajamas",
+        "intent": "Give a sleepy morning greeting."
+      },
+      {
+        "id": "AgADiQwAAgSzUVA",
+        "category": "tired",
+        "description": "Nodding off with eyes closed",
+        "intent": "Hint that it is getting too late to keep talking."
+      },
+      {
+        "id": "AgAD7QoAApXSaVA",
+        "category": "sleep",
+        "description": "Curled up in bed",
+        "intent": "Wish someone a cozy night’s sleep."
+      },
+      {
+        "id": "AgADdQ0AAkvy2FE",
+        "category": "sad",
+        "description": "Watching tearfully from the shadows",
+        "intent": "Express quiet hurt at being overlooked."
+      }
+    ]
+  },
+  {
+    "name": "AnimeHuu",
+    "label": "Blue Archive",
+    "stickers": [
+      {
+        "id": "AgADCA0AApMV2VQ",
+        "category": "fun",
+        "description": "Pointing with spirals for eyes",
+        "intent": "Call attention to something hilariously confusing."
+      },
+      {
+        "id": "AgADvwsAAp-Q0VQ",
+        "category": "tired",
+        "description": "Eyes closed in exhaustion",
+        "intent": "Ask for a breather after a long task."
+      },
+      {
+        "id": "AgADswwAAtX92FQ",
+        "category": "awkward",
+        "description": "Stiff smile with fists raised",
+        "intent": "Offer nervous encouragement when things look shaky."
+      },
+      {
+        "id": "AgADFg4AAhEp2FQ",
+        "category": "tired",
+        "description": "Crying at the computer late at night",
+        "intent": "Commiserate over a deadline or an all-nighter."
+      },
+      {
+        "id": "AgAD1wkAAvFz2FQ",
+        "category": "smug",
+        "description": "Posing on the beach in sunglasses",
+        "intent": "Brag playfully about being on vacation."
+      },
+      {
+        "id": "AgAD6QoAAlLY2VQ",
+        "category": "joy",
+        "description": "Laughing with eyes squeezed shut",
+        "intent": "React to a joke that caught you off guard."
+      },
+      {
+        "id": "AgAD7w0AAhgc2VQ",
+        "category": "approve",
+        "description": "Giving two thumbs up amid sparkles",
+        "intent": "Give an enthusiastic stamp of approval."
+      },
+      {
+        "id": "AgADwgsAAoEd2FQ",
+        "category": "angry",
+        "description": "Protesting with a sheet of paper in hand",
+        "intent": "Raise a mock formal objection."
+      },
+      {
+        "id": "AgADZAsAAqd-2VQ",
+        "category": "sad",
+        "description": "Crying with mouth wide open",
+        "intent": "Complain dramatically about bad luck."
+      },
+      {
+        "id": "AgADhwwAAlc32FQ",
+        "category": "fun",
+        "description": "Cat ears and tongue sticking out",
+        "intent": "Tease someone with a silly face."
+      },
+      {
+        "id": "AgADggsAAohi0VQ",
+        "category": "doubt",
+        "description": "Looking at a phone without enthusiasm",
+        "intent": "Show skepticism about a message or screenshot."
+      },
+      {
+        "id": "AgADhwoAAhpN0FQ",
+        "category": "shy",
+        "description": "Eyes closed and cheeks flushed",
+        "intent": "Quietly accept praise while feeling shy."
+      },
+      {
+        "id": "AgADEAoAAjcL2FQ",
+        "category": "angry",
+        "description": "Fuming with clenched fists",
+        "intent": "Show irritation at a repeated annoyance."
+      },
+      {
+        "id": "AgAD3AsAAuAB0VQ",
+        "category": "smug",
+        "description": "Sunglasses on, sipping through a straw",
+        "intent": "Stay cool while everyone else panics."
+      },
+      {
+        "id": "AgAD6AoAArVm2FQ",
+        "category": "joy",
+        "description": "Smiling with eyes closed",
+        "intent": "Express quiet contentment or relief."
+      },
+      {
+        "id": "AgAD4A0AAl5h0VQ",
+        "category": "party",
+        "description": "Bouncing with both fists raised",
+        "intent": "Celebrate a small victory with a happy dance."
+      },
+      {
+        "id": "AgADGgkAAqQl0FQ",
+        "category": "hello",
+        "description": "Waving from the stage",
+        "intent": "Greet the whole group with a flourish."
+      },
+      {
+        "id": "AgAD_w4AAsAD0FQ",
+        "category": "awkward",
+        "description": "Target over the face while facing a wall",
+        "intent": "Admit you feel singled out after a roast."
+      },
+      {
+        "id": "AgADZgsAAiZB2VQ",
+        "category": "sad",
+        "description": "Sobbing through big blue tears",
+        "intent": "Ask for comfort after a letdown."
+      },
+      {
+        "id": "AgADWQwAAtc12FQ",
+        "category": "hello",
+        "description": "Bowing in apology",
+        "intent": "Offer a sheepish apology for a small mistake."
+      },
+      {
+        "id": "AgADogsAAlB62FQ",
+        "category": "food",
+        "description": "Serving a plate of food",
+        "intent": "Welcome someone to the table."
+      },
+      {
+        "id": "AgADaQwAAuOU0FQ",
+        "category": "sad",
+        "description": "Cheeks being pulled sideways",
+        "intent": "Protest being fussed over or called cute."
+      },
+      {
+        "id": "AgADXgoAAtlj2VQ",
+        "category": "panic",
+        "description": "Running away in a blur",
+        "intent": "Dodge an embarrassing question in a hurry."
+      },
+      {
+        "id": "AgADDgwAAocs2FQ",
+        "category": "doubt",
+        "description": "Wearing a helmet surrounded by question marks",
+        "intent": "Ask for clarification when nothing makes sense."
+      },
+      {
+        "id": "AgADzwsAAo9t2VQ",
+        "category": "love",
+        "description": "Getting a head pat amid hearts",
+        "intent": "Show delight at receiving affection."
+      },
+      {
+        "id": "AgAD5gwAAsBQ2FQ",
+        "category": "angry",
+        "description": "Protesting through a megaphone",
+        "intent": "Make a playful objection impossible to miss."
+      },
+      {
+        "id": "AgADpg4AAiRF0VQ",
+        "category": "tired",
+        "description": "Two girls looking worn out on a Monday",
+        "intent": "Share the feeling of being tired together."
+      },
+      {
+        "id": "AgADjgsAAjGv2FQ",
+        "category": "awkward",
+        "description": "Hiding in a recycling bin",
+        "intent": "Poke fun at yourself after an embarrassing mistake."
+      },
+      {
+        "id": "AgADAg8AAkWh2VQ",
+        "category": "hello",
+        "description": "Being escorted away with an “ok bye” caption",
+        "intent": "Make a comic exit after saying too much."
+      },
+      {
+        "id": "AgADcQsAAuHU2VQ",
+        "category": "fun",
+        "description": "Striking a dramatic pose in purple light",
+        "intent": "Give an ordinary announcement an over-the-top entrance."
+      },
+      {
+        "id": "AgAD6gsAAjWY0VQ",
+        "category": "sleep",
+        "description": "Dozing off in the dark",
+        "intent": "Explain a sleepy pause in the conversation."
+      },
+      {
+        "id": "AgAD6QwAAjtA0VQ",
+        "category": "party",
+        "description": "Dancing in the middle of the street",
+        "intent": "Break into a spontaneous celebration."
+      },
+      {
+        "id": "AgADgQ0AAuIC2FQ",
+        "category": "food",
+        "description": "Snacking under a heated table",
+        "intent": "Invite someone to relax and enjoy a cozy snack."
+      },
+      {
+        "id": "AgAD3g4AA_bYVA",
+        "category": "joy",
+        "description": "Jumping in a purple glow",
+        "intent": "Show a sudden burst of excitement."
+      },
+      {
+        "id": "AgADYAoAAtfp2VQ",
+        "category": "love",
+        "description": "Receiving a gentle pat on the head",
+        "intent": "Acknowledge a reassuring gesture."
+      },
+      {
+        "id": "AgADDA0AAo832FQ",
+        "category": "shock",
+        "description": "Drawing a blank at the blackboard",
+        "intent": "Admit you forgot the answer under pressure."
+      },
+      {
+        "id": "AgADbgwAAmAt2FQ",
+        "category": "awkward",
+        "description": "Only a desk and pens left behind",
+        "intent": "Joke that everyone vanished when work came up."
+      },
+      {
+        "id": "AgAD-woAAhUT2VQ",
+        "category": "joy",
+        "description": "Close-up of eyes closed in laughter",
+        "intent": "Let someone know their joke really landed."
+      },
+      {
+        "id": "AgADuAsAAlWI2FQ",
+        "category": "smug",
+        "description": "Smirking with arms crossed",
+        "intent": "Claim the last word in a friendly debate."
+      },
+      {
+        "id": "AgADvgsAArcI2FQ",
+        "category": "shy",
+        "description": "Shy close-up with a hand near the mouth",
+        "intent": "Hint at a compliment you are shy about giving."
+      },
+      {
+        "id": "AgADAQwAAn1Z4VQ",
+        "category": "sleep",
+        "description": "Snuggled under a blue blanket",
+        "intent": "Announce that you are staying in bed."
+      },
+      {
+        "id": "AgADiwsAAunE2FQ",
+        "category": "love",
+        "description": "Making a heart with both hands",
+        "intent": "Send affection or heartfelt thanks."
+      },
+      {
+        "id": "AgADTwoAAh682VQ",
+        "category": "smug",
+        "description": "Half-smile with narrowed eyes",
+        "intent": "Hint that you see through a bluff."
+      },
+      {
+        "id": "AgADiAwAAtsM6FQ",
+        "category": "party",
+        "description": "Shouting with excitement, eyes blazing",
+        "intent": "Hype up an upcoming event."
+      },
+      {
+        "id": "AgADcgsAAukw8VQ",
+        "category": "doubt",
+        "description": "Head tilted with a questioning look",
+        "intent": "Invite someone to explain a puzzling remark."
+      },
+      {
+        "id": "AgADcAoAAlfU8FQ",
+        "category": "tired",
+        "description": "Collapsed on the floor",
+        "intent": "Dramatize exhaustion after a huge effort."
+      },
+      {
+        "id": "AgADngsAAn6H8FQ",
+        "category": "fun",
+        "description": "Tiny pink creature with an oversized rifle",
+        "intent": "Parody an absurd overreaction in a game or meme."
+      },
+      {
+        "id": "AgADogkAAnEI8VQ",
+        "category": "food",
+        "description": "Offering a spoonful of food",
+        "intent": "Offer someone a taste as a caring gesture."
+      },
+      {
+        "id": "AgADIwsAAh-76VQ",
+        "category": "panic",
+        "description": "Collapsing in a sweat while screaming",
+        "intent": "React to a last-minute disaster with comic panic."
+      },
+      {
+        "id": "AgADiREAAlVl6FQ",
+        "category": "shock",
+        "description": "Cat ears and mouth hanging open",
+        "intent": "Express innocent surprise at a strange discovery."
+      }
+    ]
+  }
+]

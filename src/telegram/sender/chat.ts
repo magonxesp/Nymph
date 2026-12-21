@@ -18,6 +18,10 @@ export class TelegramChatSender implements TelegramSender {
 		return this.api.sendMessage(this.chatId, text)
 	}
 
+	public sendSticker(fileId: string, options: TelegramSendOptions): Promise<Message> {
+		return this.api.sendSticker(this.chatId, fileId, options)
+	}
+
 	public sendPhoto(url: string, options: TelegramSendOptions): Promise<Message> {
 		if (options.reply_parameters === undefined) {
 			return this.api.sendPhoto(this.chatId, url)

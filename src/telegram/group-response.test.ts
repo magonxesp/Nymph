@@ -324,3 +324,9 @@ it.each(["message:alpha", "0", "-1", "1.5", "1e2", "9007199254740993"])(
 		).toThrow("Invalid Telegram reply message ID")
 	}
 )
+
+it("keeps emoji, sticker and reply target together", () => {
+	const media = [{ type: "sticker", id: "bocchi" }]
+	const messages = [{ text: "¿Yo? 😳", media, replyToMessageId: "10", mentionUserIds: [] }]
+	expect(prepareGroupReplies({ messages }, history)).toMatchObject([{ text: "¿Yo? 😳", media, replyToMessageId: 10 }])
+})

@@ -3,7 +3,8 @@ import type { Update, UserFromGetMe } from "grammy/types"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { sendTelegramResponse } from "./response.js"
 import { TelegramMessageSender } from "./message-sender.js"
-import { privateResponseSchema } from "../chat/response.js"
+import * as stickerSet from "./sticker-set.js"
+import { privateChatResponseSchema, privateResponseSchema } from "../chat/response.js"
 
 afterEach(() => {
 	vi.restoreAllMocks()
@@ -204,4 +205,31 @@ describe("privateResponseSchema", () => {
 			media: []
 		})
 	})
+})
+
+it("sends a catalog sticker alone and records its description in history", async () => {
+	const request = vi
+		.fn<typeof fetch>()
+		.mockResolvedValue(
+			Response.json({ ok: true, result: { message_id: 2, date: 124, chat: update.message?.chat } })
+		)
+	const ctx = new Context(update, new Api("test-token", { fetch: request }), botInfo)
+	vi.spyOn(stickerSet, "resolveSticker").mockResolvedValue({ fileId: "telegram-file", description: "Smug smile" })
+	const answer = privateChatResponseSchema.parse({ text: "", media: [{ type: "sticker", id: "anya" }] })
+
+	const sent = await Array.fromAsync(TelegramMessageSender.fromContext(ctx).send(answer))
+
+	expect(request).toHaveBeenCalledTimes(1)
+	expect(request.mock.calls[0][0].toString()).toContain("sendSticker")
+	expect(request.mock.calls[0][1]?.body).toContain('"sticker":"telegram-file"')
+	expect(sent).toMatchObject([{ isSticker: true, message: { text: "[Sticker anya: Smug smile]" } }])
+})
+
+it("never forwards unknown sticker IDs to Telegram", async () => {
+	const ctx = new Context(update, new Api("test-token"), botInfo)
+	const send = vi.spyOn(ctx, "replyWithSticker")
+
+	const response = sendTelegramResponse(ctx, { text: "", media: [{ type: "sticker", id: "unknown" }] })
+	await expect(response.next()).rejects.toThrow("Unknown sticker")
+	expect(send).not.toHaveBeenCalled()
 })

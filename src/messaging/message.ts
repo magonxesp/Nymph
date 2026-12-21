@@ -1,6 +1,6 @@
 import type { UserId } from "../chat/user-id.js"
 import type { GroupMessage } from "../chat/group.js"
-import type { ResponseMedia } from "../chat/response.js"
+import type { ChatMedia } from "../chat/response.js"
 
 export type MessageMention = {
 	userId: UserId
@@ -9,7 +9,7 @@ export type MessageMention = {
 
 export type OutgoingMessage = {
 	text: string
-	media: ResponseMedia[]
+	media: ChatMedia[]
 	mentions?: MessageMention[]
 	replyToMessageId?: string
 }
@@ -17,4 +17,5 @@ export type OutgoingMessage = {
 export type SentMessage = {
 	message: GroupMessage
 	isText: boolean
+	isSticker?: boolean
 }

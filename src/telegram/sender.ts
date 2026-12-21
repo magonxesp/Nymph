@@ -8,6 +8,7 @@ export type TelegramSendOptions = {
 export interface TelegramSender {
 	readonly chatId: string | number | undefined
 	sendMessage(text: string, options?: TelegramSendOptions): Promise<Message>
+	sendSticker(fileId: string, options: TelegramSendOptions): Promise<Message>
 	sendPhoto(url: string, options: TelegramSendOptions): Promise<Message>
 	sendAnimation(url: string, options: TelegramSendOptions): Promise<Message>
 	sendVideo(url: string, options: TelegramSendOptions): Promise<Message>

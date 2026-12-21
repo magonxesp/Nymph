@@ -1,6 +1,7 @@
 import type { Api, Context } from "grammy"
 import type { Message, MessageEntity } from "grammy/types"
-import type { ResponseMedia } from "../chat/response.js"
+import type { ChatMedia } from "../chat/response.js"
+import { resolveSticker } from "./sticker-set.js"
 import { log } from "../logging.js"
 import type { TelegramSender, TelegramSendOptions } from "./sender.js"
 import { TelegramContextSender } from "./sender/context.js"
@@ -8,7 +9,7 @@ import { TelegramChatSender } from "./sender/chat.js"
 
 type TelegramResponse = {
 	text: string
-	media: ResponseMedia[]
+	media: ChatMedia[]
 	entities?: MessageEntity[]
 	replyToMessageId?: number
 }
@@ -53,6 +54,22 @@ export async function* sendResponse(sender: TelegramSender, response: TelegramRe
 	}
 
 	for (const media of response.media) {
+		if (media.type === "sticker") {
+			try {
+				const sticker = await resolveSticker(media.id)
+
+				const message = await sender.sendSticker(sticker.fileId, replyOptions)
+				yield { message, text: `[Sticker ${media.id}: ${sticker.description}]`, isText: false, isSticker: true }
+			} catch (error) {
+				if (!response.text.trim()) {
+					throw error
+				}
+
+				log.warn({ chatId: sender.chatId }, "Could not attach sticker to Telegram reply")
+			}
+			continue
+		}
+
 		let message
 
 		try {
