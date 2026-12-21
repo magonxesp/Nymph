@@ -32,8 +32,8 @@ type ImageContent = { type: "text"; text: string } | { type: "image_url"; image_
 const booruSchema = z
 	.enum(booruNames)
 	.exclude(["rule34"])
-	.describe("Image board: konachan corresponde a konachan.com y yandere a yande.re")
-const tagSchema = z.string().trim().min(1).describe("Tag o tags separados por espacios para la búsqueda")
+	.describe("konachan means konachan.com, yandere means yande.re")
+const tagSchema = z.string().trim().min(1).describe("Space-separated tags")
 
 async function postImages(booru: BooruName, post: Post): Promise<ImageContent[]> {
 	const content: ImageContent[] = [{ type: "text", text: JSON.stringify({ booru, post }) }]
@@ -42,7 +42,7 @@ async function postImages(booru: BooruName, post: Post): Promise<ImageContent[]>
 	if (!url) {
 		content.push({
 			type: "text",
-			text: "El post no tiene una imagen accesible."
+			text: "No accessible image."
 		})
 		return content
 	}
@@ -57,7 +57,7 @@ async function postImages(booru: BooruName, post: Post): Promise<ImageContent[]>
 		log.warn({ err: error, booru, postId: post.id }, "Booru image download failed")
 		content.push({
 			type: "text",
-			text: "No se pudo descargar la imagen para verla. Los metadatos y la URL siguen disponibles."
+			text: "Image download failed. Only metadata and URL available."
 		})
 	}
 
@@ -79,8 +79,7 @@ export const booruAutocompleteTags = tool(
 	},
 	{
 		name: "booru_autocomplete_tags",
-		description:
-			"Busca sugerencias de tags en el image board elegido. Usa el value para buscar imágenes. Para Rule34 usa sus herramientas propias.",
+		description: "Suggest tags for this board.",
 		schema: z.object({ tag: tagSchema, booru: booruSchema }).strict()
 	}
 )
@@ -91,7 +90,7 @@ export const booruRandomPost = tool(
 			const post = await getBooruClient(booru).getRandomPost(tag)
 
 			if (!post) {
-				return `No se encontraron posts en ${booru} para el tag ${tag}.`
+				return `No posts found on ${booru} for tag ${tag}.`
 			}
 
 			return await postImages(booru, post)
@@ -101,8 +100,7 @@ export const booruRandomPost = tool(
 	},
 	{
 		name: "booru_random_post",
-		description:
-			"Trae una imagen aleatoria del image board elegido y entrega su contenido visual al modelo junto con los metadatos y la URL original. Las animaciones se muestran como fotogramas. Para Rule34 usa sus herramientas propias.",
+		description: "Get one random matching post with metadata and visual samples when available.",
 		schema: z.object({ tag: tagSchema, booru: booruSchema }).strict()
 	}
 )
@@ -136,14 +134,13 @@ export const booruPosts = tool(
 	},
 	{
 		name: "booru_posts",
-		description:
-			"Busca imágenes por tags en el image board elegido y entrega su contenido visual al modelo con metadatos y URLs originales. Las animaciones se muestran como fotogramas. Para Rule34 usa sus herramientas propias.",
+		description: "Get matching posts with metadata and visual samples when available. Animations appear as frames.",
 		schema: z
 			.object({
 				tag: tagSchema,
 				booru: booruSchema,
-				page: z.number().int().min(0).default(0).describe("Página de resultados, empezando por cero"),
-				limit: z.number().int().min(1).max(5).default(3).describe("Máximo de imágenes a traer")
+				page: z.number().int().min(0).default(0).describe("Zero-based page"),
+				limit: z.number().int().min(1).max(5).default(3).describe("Maximum images")
 			})
 			.strict()
 	}
@@ -162,9 +159,9 @@ export const rule34AutocompleteTags = tool(
 	},
 	{
 		name: "rule34_autocomplete_tags",
-		description: "Busca sugerencias para un tag de Rule34. Usa el campo value de una sugerencia para buscar posts.",
+		description: "Suggest Rule34 tags.",
 		schema: z.object({
-			tag: z.string().min(1).describe("Tag incompleto que se quiere autocompletar")
+			tag: z.string().min(1).describe("Partial tag")
 		})
 	}
 )
@@ -175,7 +172,7 @@ export const rule34RandomPost = tool(
 			const post = await rule34Client.getRandomPost(input.tag)
 
 			if (!post) {
-				return `No se encontraron posts para el tag ${input.tag}.`
+				return `No posts found for tag ${input.tag}.`
 			}
 
 			return post.file_url
@@ -188,10 +185,9 @@ export const rule34RandomPost = tool(
 	},
 	{
 		name: "rule34_random_post",
-		description:
-			"Devuelve la URL original y el contenido visual de un post aleatorio de Rule34 que tenga el tag indicado. Las imágenes se descargan y redimensionan para poder verlas; las animaciones se muestran como fotogramas.",
+		description: "Get only the original file URL of a random matching Rule34 post.",
 		schema: z.object({
-			tag: z.string().min(1).describe("Tag de Rule34 usado para buscar el post")
+			tag: z.string().min(1).describe("Rule34 search tag")
 		})
 	}
 )
@@ -212,11 +208,11 @@ export const rule34Posts = tool(
 	},
 	{
 		name: "rule34_posts",
-		description: "Devuelve un array de posts de Rule34 que tenga el tag indicado.",
+		description: "List matching Rule34 posts with metadata and file URLs.",
 		schema: z.object({
-			tag: z.string().min(1).describe("Tag de Rule34 usado para buscar el post"),
-			page: z.number().min(0).describe("Numero de la pagina del dataset de los posts"),
-			limit: z.number().min(1).max(15).describe("Limite de la cantidad de posts que pueden haver en cada pagina")
+			tag: z.string().min(1).describe("Rule34 search tag"),
+			page: z.number().min(0).describe("Zero-based page"),
+			limit: z.number().min(1).max(15).describe("Posts per page")
 		})
 	}
 )

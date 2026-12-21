@@ -39,7 +39,7 @@ function memoryResult(memory: Memory) {
 function memoryError(error: unknown, toolName: string) {
 	log.warn({ err: error, tool: toolName }, "Memory tool failed")
 	return {
-		error: "No se pudo completar la operación de memoria. No confirmes que se haya realizado."
+		error: "Memory operation failed."
 	}
 }
 
@@ -66,17 +66,10 @@ export const createMemory = tool(
 	},
 	{
 		name: "create_memory",
-		description:
-			"Llama al agente de recuerdos para extraer y guardar información duradera del historial real del chat actual. Úsala ante una petición de recordar o hechos importantes, no en cada turno. Puede no encontrar nada que guardar. No está disponible durante la ejecución de una tarea en segundo plano, que no tiene el historial.",
+		description: "Extract and save lasting facts from actual chat history.",
 		schema: z
 			.object({
-				focus: z
-					.string()
-					.min(1)
-					.nullable()
-					.describe(
-						"Tema del historial que se quiere recordar; null para evaluar todo el lote. No inventes información."
-					)
+				focus: z.string().min(1).nullable().describe("Topic to extract, or null for the full batch")
 			})
 			.strict()
 	}
@@ -101,12 +94,11 @@ export const queryMemories = tool(
 	},
 	{
 		name: "query_memories",
-		description:
-			"Busca recuerdos por significado dentro del chat actual. Devuelve ID, texto y distancia coseno: cuanto menor, más cercano. Comprueba la relevancia del texto; una coincidencia no garantiza que responda a la pregunta.",
+		description: "Search this chat’s memories by meaning. Returns IDs, text and cosine distances.",
 		schema: z
 			.object({
-				query: z.string().min(1).describe("Consulta en lenguaje natural sobre lo que necesitas recordar"),
-				limit: z.number().int().min(1).max(20).default(5).describe("Máximo de recuerdos a recuperar")
+				query: z.string().min(1).describe("Natural language query"),
+				limit: z.number().int().min(1).max(20).default(5).describe("Maximum results")
 			})
 			.strict()
 	}
@@ -126,7 +118,7 @@ export const editMemory = tool(
 
 			if (!memory) {
 				return {
-					error: "No existe un recuerdo con ese ID en el chat actual."
+					error: "Memory not found in this chat."
 				}
 			}
 
@@ -137,15 +129,14 @@ export const editMemory = tool(
 	},
 	{
 		name: "edit_memory",
-		description:
-			"Corrige un recuerdo existente del chat actual y regenera su embedding. Usa un ID obtenido de query_memories o create_memory y un texto completo basado en una corrección confirmada en la conversación.",
+		description: "Replace a current chat memory after a confirmed correction.",
 		schema: z
 			.object({
 				id: z
 					.string()
 					.regex(/^[1-9][0-9]*$/)
-					.describe("ID del recuerdo que se va a editar"),
-				content: z.string().min(1).describe("Nuevo texto completo del recuerdo")
+					.describe("Memory ID from query_memories or create_memory"),
+				content: z.string().min(1).describe("Complete updated memory")
 			})
 			.strict()
 	}

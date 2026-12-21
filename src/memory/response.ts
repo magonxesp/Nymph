@@ -25,7 +25,7 @@ export type MemoryResponse = {
 export const memoryResponseSchema = z
 	.object({
 		memories: z
-			.array(z.string().min(1).describe("Texto breve y autónomo de un recuerdo"))
-			.describe("Recuerdos relevantes extraídos del historial; lista vacía si no hay ninguno")
+			.array(z.string().min(1).describe("Brief, standalone memory"))
+			.describe("Relevant memories or an empty list")
 	})
 	.strict() satisfies z.ZodType<MemoryResponse>

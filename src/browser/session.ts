@@ -67,7 +67,7 @@ export class BrowserSession {
 		if (this.actions >= 10 || this.searches >= 2) {
 			return JSON.stringify({
 				status: "limit",
-				message: "Límite de búsqueda alcanzado. Termina la investigación.",
+				message: "Search limit reached. Finish now.",
 				results: []
 			})
 		}
@@ -97,8 +97,7 @@ export class BrowserSession {
 			)
 			return JSON.stringify({
 				status: "unavailable",
-				message:
-					"La búsqueda no está disponible. Revisa el servicio DDGS y NYMPH_DDGS_BASE_URL. No reintentes ni uses un buscador web; devuelve unavailable.",
+				message: "DDGS unavailable. Check NYMPH_DDGS_BASE_URL. Return unavailable without retrying.",
 				results: []
 			})
 		}
@@ -113,12 +112,12 @@ export class BrowserSession {
 
 		if (!allowedTools.has(name)) {
 			this.log.warn({ tool: name }, "Browser MCP tool rejected")
-			throw new Error("Herramienta de navegación no disponible")
+			throw new Error("Browser tool unavailable")
 		}
 
 		if (this.actions >= 10) {
 			this.log.warn({ tool: name, actions: this.actions }, "Browser MCP action limit reached")
-			return "Límite de diez acciones alcanzado. Termina la investigación con las fuentes disponibles."
+			return "Action limit reached. Finish with available sources."
 		}
 
 		this.actions += 1
@@ -170,14 +169,13 @@ export class BrowserSession {
 
 			if (navigationFailed) {
 				const instruction = isSearchPage
-					? "DuckDuckGo no está disponible. Devuelve unavailable; no pulses enlaces de soporte ni intentes sortear el bloqueo."
-					: "No se ha podido consultar esta página. No la uses como fuente."
-				return `Error de navegación MCP:\n${instruction}\n${output}`.slice(0, 12_000)
+					? "DuckDuckGo blocked. Return unavailable."
+					: "Page inaccessible. Do not cite it."
+				return `Error navigating via MCP:\n${instruction}\n${output}`.slice(0, 12_000)
 			}
 
 			if (isSearchPage) {
-				const instruction =
-					"Página del buscador, no es una fuente verificada. Si el snapshot contiene resultados útiles, abre el título de uno con browser_click usando su target observado y lee la página de destino antes de responder. No pulses anuncios, ayuda ni enlaces de soporte. Si no hay resultados útiles, reformula una sola vez o termina."
+				const instruction = "Search page. Do not cite it. Return to verified sources or DDGS."
 				return `${instruction}\n\n${output}`.slice(0, 12_000)
 			}
 
@@ -219,7 +217,7 @@ export class BrowserSession {
 
 		const filename = path.resolve(snapshotLink[1])
 		if (path.dirname(filename) !== this.outputDir) {
-			throw new Error("Snapshot MCP fuera de la sesión de navegación")
+			throw new Error("MCP snapshot outside browser session")
 		}
 
 		const file = await open(filename, "r")
@@ -263,7 +261,7 @@ export class BrowserSession {
 				},
 				"Browser session unavailable"
 			)
-			throw new Error("Sesión de navegación cerrada o tiempo agotado. Termina la investigación.")
+			throw new Error("Browser session closed or timed out. Finish now.")
 		}
 	}
 

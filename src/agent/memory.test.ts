@@ -55,7 +55,7 @@ describe("createMemoryAgent", () => {
 			expect.objectContaining({
 				name: "memory",
 				tools: [],
-				systemPrompt: expect.stringContaining("datos JSON")
+				systemPrompt: expect.stringContaining("chronological JSON messages")
 			})
 		)
 		expect(providerStrategy).toHaveBeenCalledWith({

@@ -98,7 +98,7 @@ describe("Playwright MCP session", () => {
 			})
 			page.url.mockReturnValue(searchUrl)
 			const search = await session.callTool("browser_navigate", { url: searchUrl })
-			expect(search).toContain("browser_click")
+			expect(search).toContain("Do not cite")
 			expect(session.sources.size).toBe(0)
 			page.url.mockReturnValue("https://example.com/article")
 			await session.callTool("browser_click", { target: "e12" })
@@ -118,7 +118,7 @@ describe("Playwright MCP session", () => {
 					{ type: "text", text: snapshot.replace("### Snapshot", `- HTTP status: ${status}\n### Snapshot`) }
 				]
 			})
-			expect(await session.callTool("browser_navigate", { url: page.url() })).toContain("Error de navegación")
+			expect(await session.callTool("browser_navigate", { url: page.url() })).toContain("Error navigating")
 			expect(session.sources.size).toBe(0)
 		} finally {
 			await session.close()
@@ -140,7 +140,7 @@ describe("Playwright MCP session", () => {
 			const result = await session.callTool("browser_navigate", {
 				url: "https://html.duckduckgo.com/html/?q=test"
 			})
-			expect(result).toContain("Devuelve unavailable")
+			expect(result).toContain("Return unavailable")
 			expect(session.sources.size).toBe(0)
 			expect(execute).toHaveBeenCalledOnce()
 		} finally {
@@ -254,7 +254,7 @@ describe("Playwright MCP session", () => {
 			execute.mockResolvedValueOnce({
 				content: [{ type: "text", text: "### Snapshot\n- [Snapshot](/tmp/other.yml)" }]
 			})
-			await expect(session.callTool("browser_snapshot", {})).rejects.toThrow("fuera de la sesión")
+			await expect(session.callTool("browser_snapshot", {})).rejects.toThrow("outside browser session")
 		} finally {
 			await session.close()
 		}
@@ -264,11 +264,11 @@ describe("Playwright MCP session", () => {
 		const session = new BrowserSession()
 		try {
 			await session.getTools()
-			await expect(session.callTool("browser_run_code_unsafe", {})).rejects.toThrow("no disponible")
+			await expect(session.callTool("browser_run_code_unsafe", {})).rejects.toThrow("tool unavailable")
 			for (let index = 0; index < 10; index += 1) {
 				await session.callTool("browser_snapshot", {})
 			}
-			await expect(session.callTool("browser_snapshot", {})).resolves.toContain("Límite")
+			await expect(session.callTool("browser_snapshot", {})).resolves.toContain("Action limit")
 			expect(execute).toHaveBeenCalledTimes(10)
 		} finally {
 			await session.close()
@@ -280,10 +280,10 @@ describe("Playwright MCP session", () => {
 		const session = new BrowserSession(controller.signal)
 		await session.getTools()
 		controller.abort()
-		await expect(session.callTool("browser_snapshot", {})).rejects.toThrow("tiempo agotado")
+		await expect(session.callTool("browser_snapshot", {})).rejects.toThrow("timed out")
 		await session.close()
 		await session.close()
-		await expect(session.getTools()).rejects.toThrow("cerrada")
+		await expect(session.getTools()).rejects.toThrow("closed")
 		expect(execute).not.toHaveBeenCalled()
 	})
 

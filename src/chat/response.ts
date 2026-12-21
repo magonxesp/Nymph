@@ -16,24 +16,18 @@ export const responseMediaSchema = z
 			.string()
 			.regex(/^https?:\/\/\S+$/)
 			.refine((url) => URL.canParse(url), "Invalid media URL")
-			.describe(
-				"URL HTTP o HTTPS original del archivo devuelto por la herramienta; nunca una URL data: ni base64"
-			),
+			.describe("Original HTTP(S) file URL from tool output. Never invent URLs or send base64 or data URLs."),
 		type: z
 			.enum(["photo", "animation", "video"])
-			.describe("photo para imágenes estáticas, animation para GIF o MP4 sin sonido, video para vídeos")
+			.describe("photo for stills, animation for GIF or silent MP4, video otherwise")
 	})
 	.strict() satisfies z.ZodType<ResponseMedia>
 
-export const responseMediaListSchema = z
-	.array(responseMediaSchema)
-	.describe("Archivos que se enviarán al chat usando sus URLs originales. Lista vacía si no hay archivos")
+export const responseMediaListSchema = z.array(responseMediaSchema).describe("Attachments or an empty list")
 
 export const privateResponseSchema = z
 	.object({
-		text: z
-			.string()
-			.describe("Texto para el usuario, sin Markdown ni HTML; puede estar vacío si se envían archivos"),
+		text: z.string().describe("Plain text without Markdown or HTML. Empty only with attachments."),
 		media: responseMediaListSchema
 	})
 	.strict() satisfies z.ZodType<PrivateResponse>

@@ -48,27 +48,16 @@ export type GroupMessage = {
 
 const groupResponseMessageSchema = z
 	.object({
-		text: z.string().describe("Texto de la respuesta, sin Markdown ni HTML"),
+		text: z.string().describe("Plain text without Markdown, HTML or code blocks. Empty only with attachments."),
 		media: responseMediaListSchema,
-		replyToMessageId: z
-			.string()
-			.min(1)
-			.nullable()
-			.describe(
-				"Por defecto null. ID de un mensaje del historial solo para distinguir hilos entre muchos mensajes o aclarar una respuesta específica que sería ambigua sin cita"
-			),
-		mentionUserIds: z
-			.array(z.string())
-			.describe("IDs de usuarios del historial a los que mencionar; vacío si no es necesario")
+		replyToMessageId: z.string().min(1).nullable().describe("History message ID to quote, otherwise null"),
+		mentionUserIds: z.array(z.string()).describe("Known user IDs to mention, otherwise []")
 	})
 	.strict()
 
 export const groupResponseSchema = z
 	.object({
-		messages: z
-			.array(groupResponseMessageSchema)
-			.min(1)
-			.describe("Mensajes breves en orden de envío; usa tantos como necesites para responder con naturalidad")
+		messages: z.array(groupResponseMessageSchema).min(1).describe("One or more messages in delivery order")
 	})
 	.strict() satisfies z.ZodType<GroupResponse>
 

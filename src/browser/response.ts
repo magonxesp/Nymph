@@ -21,8 +21,8 @@ export function browserFailure(status: "not_found" | "unavailable"): BrowserResp
 		status,
 		answer:
 			status === "not_found"
-				? "No he podido encontrar la información solicitada por internet con una búsqueda breve."
-				: "No he podido buscar la información por internet porque la navegación no está disponible o se ha agotado el tiempo.",
+				? "No verified answer found in a brief search."
+				: "Browsing unavailable or timed out.",
 		sources: []
 	}
 }

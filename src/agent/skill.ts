@@ -235,7 +235,7 @@ export function parseSkill(skill: string): Skill {
 
 export type LoadedSkill = {
 	name: string
-	path: string
+	delegated: boolean
 	description: string
 }
 
@@ -277,7 +277,7 @@ export async function loadSkills() {
 			skills.set(name, skill)
 			loaded.push({
 				name,
-				path: skillDir,
+				delegated: skill.metadata?.delegated === "true",
 				description: skill.description
 			})
 		} catch (error) {

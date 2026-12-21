@@ -31,25 +31,24 @@ export const getTask = tool(
 			const task = await taskRepository.find(new ChatId(chat.id, chat.platform), new TaskId(taskId))
 
 			if (task === undefined) {
-				return { error: "No existe una tarea con ese ID en el chat actual." }
+				return { error: "Task not found in this chat." }
 			}
 
 			return { task: taskResult(task) }
 		} catch (error) {
 			log.warn({ error, tool: "get_task" }, "Task tool failed")
-			return { error: "No se pudo consultar la tarea." }
+			return { error: "Task lookup failed." }
 		}
 	},
 	{
 		name: "get_task",
-		description:
-			"Consulta por UUID el estado y resultado de una tarea del chat actual. Usa un UUID conocido, sin inventarlo.",
+		description: "Get current chat task status and result.",
 		schema: z
 			.object({
 				taskId: z
 					.string()
 					.regex(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/)
-					.describe("UUID de la tarea")
+					.describe("Known task UUID")
 			})
 			.strict()
 	}
@@ -63,13 +62,13 @@ export const listTasks = tool(
 			return { tasks: tasks.map(taskResult) }
 		} catch (error) {
 			log.warn({ error, tool: "list_tasks" }, "Task tool failed")
-			return { error: "No se pudieron consultar las tareas." }
+			return { error: "Task listing failed." }
 		}
 	},
 	{
 		name: "list_tasks",
-		description: "Lista todas las tareas del chat actual que tienen el estado indicado.",
-		schema: z.object({ status: taskStatusSchema.describe("Estado exacto de las tareas") }).strict()
+		description: "List current chat tasks by status.",
+		schema: z.object({ status: taskStatusSchema.describe("Exact status") }).strict()
 	}
 )
 
@@ -89,14 +88,13 @@ export const delegateTask = tool(
 			return { taskId: saved.taskId.value, status: saved.status }
 		} catch (error) {
 			log.warn({ error, tool: "delegate_task" }, "Task delegation failed")
-			return { error: "No se pudo delegar la tarea." }
+			return { error: "Task delegation failed." }
 		}
 	},
 	{
 		name: "delegate_task",
-		description:
-			"Delega una tarea para ejecutarla en segundo plano y enviar el resultado al chat. Proporciona un encargo autónomo con todo el contexto necesario; el agente no recibe el historial.",
-		schema: z.object({ prompt: z.string().trim().min(1).describe("Instrucciones completas de la tarea") }).strict()
+		description: "Start a background task and deliver its result to this chat.",
+		schema: z.object({ prompt: z.string().trim().min(1).describe("Self-contained assignment") }).strict()
 	}
 )
 

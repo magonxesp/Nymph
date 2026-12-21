@@ -7,8 +7,7 @@ export async function createBrowserTools(session: BrowserSession): Promise<Dynam
 
 	const search = new DynamicStructuredTool({
 		name: "ddgs_search_text",
-		description:
-			"Busca con la API REST de DDGS. Devuelve hasta cinco títulos, URLs y fragmentos breves. Abre las fuentes con browser_navigate antes de responder.",
+		description: "Search DDGS for up to five titles, URLs and snippets.",
 		schema: z.object({ query: z.string().trim().min(1).max(300) }),
 		func: async ({ query }: { query: string }) => session.search(query)
 	})

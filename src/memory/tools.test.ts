@@ -144,7 +144,7 @@ describe("Memory tools", () => {
 		vi.spyOn(MemoryRepository.prototype, "update").mockResolvedValue(undefined)
 
 		await expect(editMemory.invoke({ id: "42", content: memory.content.value }, config)).resolves.toEqual({
-			error: "No existe un recuerdo con ese ID en el chat actual."
+			error: "Memory not found in this chat."
 		})
 	})
 

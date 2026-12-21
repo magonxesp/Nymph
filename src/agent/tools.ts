@@ -19,6 +19,8 @@
 import { tool } from "langchain"
 import { skills } from "./skill.js"
 import z from "zod"
+import path from "node:path"
+import { skillsDir } from "../env.js"
 import fs from "node:fs/promises"
 import { editMemory, queryMemories, memoryTools } from "../memory/tools.js"
 import { browserResearch } from "./browser.js"
@@ -26,18 +28,28 @@ import { booruTools } from "../booru/tools.js"
 import { getCurrentDate } from "../time/tools.js"
 import { taskTools } from "../task/tools.js"
 
-export const readTextFile = tool(async ({ path }) => await fs.readFile(path), {
+export const readTextFile = tool(async ({ path }) => await fs.readFile(path, "utf8"), {
 	name: "read_text_file",
-	description: "Lee un fichero de texto",
-	schema: z.object({ path: z.string().describe("Path al fichero") })
+	description: "Read a text reference from a loaded skill.",
+	schema: z.object({ path: z.string().describe("File path") })
 })
 
-export const getSkill = tool(async ({ name }) => skills.get(name) ?? "Skill no disponible.", {
-	name: "get_skill",
-	description:
-		"Carga las instrucciones completas de una skill disponible cuando la peticion del usuario lo requiera.",
-	schema: z.object({ name: z.string().describe("Nombre de la skill") })
-})
+export const getSkill = tool(
+	async ({ name }) => {
+		const skill = skills.get(name)
+
+		if (!skill) {
+			return "Skill unavailable."
+		}
+
+		return { directory: path.join(skillsDir, name), instructions: skill.content.trim() }
+	},
+	{
+		name: "get_skill",
+		description: "Load instructions and reference directory for a listed skill.",
+		schema: z.object({ name: z.string().describe("Skill name") })
+	}
+)
 
 const tools = [getSkill, readTextFile, getCurrentDate, ...booruTools, ...memoryTools, ...taskTools]
 

@@ -61,7 +61,7 @@ describe("browser agent", () => {
 					expect.objectContaining({ name: "browser_navigate" }),
 					expect.objectContaining({ name: "browser_click" })
 				],
-				systemPrompt: expect.stringContaining("# Navegación por internet")
+				systemPrompt: expect.stringContaining("ddgs_search_text")
 			})
 		)
 	})
@@ -101,7 +101,7 @@ describe("browser agent", () => {
 		invoke.mockResolvedValue({ structuredResponse: { status: "not_found", answer: "Nothing", sources: [source] } })
 		const response = await browseInternet("Find the answer")
 		expect(response.status).toBe("not_found")
-		expect(response.answer).toContain("No he podido encontrar")
+		expect(response.answer).toContain("No verified answer")
 		expect(response.sources).toEqual([])
 	})
 

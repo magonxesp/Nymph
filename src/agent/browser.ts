@@ -108,7 +108,7 @@ export const browserResearch = tool(
 	{
 		name: "browser_research",
 		description:
-			"Delega una búsqueda breve por internet a un agente. Carga la skill browser y llama una sola vez por petición. Devuelve respuesta y fuentes o indica que no encontró información.",
+			"Run one web investigation per request. Loads the browser skill automatically. Include the question, context and response language.",
 		schema: z.object({ task: z.string().trim().min(1).max(1000) })
 	}
 )

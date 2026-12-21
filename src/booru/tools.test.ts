@@ -120,7 +120,7 @@ describe("Booru tools", () => {
 	it("keeps empty search results distinct from errors", async () => {
 		vi.mocked(client.getRandomPost).mockResolvedValue(undefined)
 		await expect(booruRandomPost.invoke({ booru: "danbooru", tag: "sky" })).resolves.toBe(
-			"No se encontraron posts en danbooru para el tag sky."
+			"No posts found on danbooru for tag sky."
 		)
 		expect(downloadImages).not.toHaveBeenCalled()
 	})
@@ -158,7 +158,7 @@ describe("Booru tools", () => {
 		})
 		expect(result).toContainEqual(
 			expect.objectContaining({
-				text: expect.stringContaining("No se pudo descargar")
+				text: expect.stringContaining("Image download failed")
 			})
 		)
 		expect(result.some((block) => block.type === "image_url")).toBe(false)
@@ -189,7 +189,7 @@ describe("Booru tools", () => {
 		}
 		expect(result).toContainEqual({
 			type: "text",
-			text: "El post no tiene una imagen accesible."
+			text: "No accessible image."
 		})
 		expect(downloadImages).not.toHaveBeenCalled()
 	})
@@ -315,9 +315,7 @@ describe("Rule34 tools", () => {
 	it("keeps empty searches distinct from failures", async () => {
 		vi.spyOn(Rule34Client.prototype, "getRandomPost").mockResolvedValue(undefined)
 
-		await expect(rule34RandomPost.invoke({ tag: "example" })).resolves.toBe(
-			"No se encontraron posts para el tag example."
-		)
+		await expect(rule34RandomPost.invoke({ tag: "example" })).resolves.toBe("No posts found for tag example.")
 	})
 
 	it("returns tag suggestions on success", async () => {
